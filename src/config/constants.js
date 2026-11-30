@@ -28,12 +28,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/prefeitura_1.png'),
+        imagem: require('../../assets/images/prefeitura_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/prefeitura_2.png'),
+        imagem: require('../../assets/images/prefeitura_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -56,12 +56,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/memoria_1.png'),
+        imagem: require('../../assets/images/memoria_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/memoria_2.png'),
+        imagem: require('../../assets/images/memoria_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -84,12 +84,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/catedral_1.png'),
+        imagem: require('../../assets/images/catedral_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/catedral_2.png'),
+        imagem: require('../../assets/images/catedral_2.webp'),
         descricao: 'IFNMG Campus Januária - 2026'
       },
     ]
@@ -112,12 +112,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/04_1.png'),
+        imagem: require('../../assets/images/04_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/04_2.png'),
+        imagem: require('../../assets/images/04_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -140,12 +140,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/loterica_1.png'),
+        imagem: require('../../assets/images/loterica_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/loterica_2.png'),
+        imagem: require('../../assets/images/loterica_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -168,12 +168,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/8_1.png'),
+        imagem: require('../../assets/images/8_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/8_2.png'),
+        imagem: require('../../assets/images/8_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -196,12 +196,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/12_1.png'),
+        imagem: require('../../assets/images/12_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/12_2.png'),
+        imagem: require('../../assets/images/12_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -224,12 +224,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/14_1.png'),
+        imagem: require('../../assets/images/14_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/14_2.png'),
+        imagem: require('../../assets/images/14_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -252,12 +252,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/pontox_1.png'),
+        imagem: require('../../assets/images/pontox_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/pontox_2.png'),
+        imagem: require('../../assets/images/pontox_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -280,12 +280,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/17_1.png'),
+        imagem: require('../../assets/images/17_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/17_2.png'),
+        imagem: require('../../assets/images/17_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -308,12 +308,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/18_1.png'),
+        imagem: require('../../assets/images/18_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/18_2.png'),
+        imagem: require('../../assets/images/18_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
     ]
@@ -336,12 +336,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/21_1.png'),
+        imagem: require('../../assets/images/21_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/21_2.png'),
+        imagem: require('../../assets/images/21_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -364,7 +364,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/24_1.png'),
+        imagem: require('../../assets/images/24_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -387,12 +387,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/26_1.png'),
+        imagem: require('../../assets/images/26_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/26_2.png'),
+        imagem: require('../../assets/images/26_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -415,7 +415,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/28_1.png'),
+        imagem: require('../../assets/images/28_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -438,7 +438,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/30.png'),
+        imagem: require('../../assets/images/30.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -461,12 +461,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/31_1.png'),
+        imagem: require('../../assets/images/31_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/31_2.png'),
+        imagem: require('../../assets/images/31_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -489,12 +489,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/32_1.png'),
+        imagem: require('../../assets/images/32_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/32_2.png'),
+        imagem: require('../../assets/images/32_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -517,12 +517,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/33_1.png'),
+        imagem: require('../../assets/images/33_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/33_2.png'),
+        imagem: require('../../assets/images/33_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -545,12 +545,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/34_1.png'),
+        imagem: require('../../assets/images/34_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/34_2.png'),
+        imagem: require('../../assets/images/34_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -573,12 +573,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/35_1.png'),
+        imagem: require('../../assets/images/35_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/35_2.png'),
+        imagem: require('../../assets/images/35_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -604,17 +604,17 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/37_1.png'),
+        imagem: require('../../assets/images/37_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/37_2.png'),
+        imagem: require('../../assets/images/37_2.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '3',
-        imagem: require('../../assets/images/37_3.png'),
+        imagem: require('../../assets/images/37_3.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -637,17 +637,17 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/41_1.png'),
+        imagem: require('../../assets/images/41_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/41_2.png'),
+        imagem: require('../../assets/images/41_2.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '3',
-        imagem: require('../../assets/images/41_3.png'),
+        imagem: require('../../assets/images/41_3.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -670,12 +670,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/44_1.png'),
+        imagem: require('../../assets/images/44_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/44_2.png'),
+        imagem: require('../../assets/images/44_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -698,12 +698,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/47_1.png'),
+        imagem: require('../../assets/images/47_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/47_2.png'),
+        imagem: require('../../assets/images/47_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -726,12 +726,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/48_1.png'),
+        imagem: require('../../assets/images/48_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/48_2.png'),
+        imagem: require('../../assets/images/48_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -754,22 +754,22 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/49_1.png'),
+        imagem: require('../../assets/images/49_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/49_2.png'),
+        imagem: require('../../assets/images/49_2.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '3',
-        imagem: require('../../assets/images/49_3.png'),
+        imagem: require('../../assets/images/49_3.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '4',
-        imagem: require('../../assets/images/49_4.png'),
+        imagem: require('../../assets/images/49_4.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -792,22 +792,22 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/52_1.png'),
+        imagem: require('../../assets/images/52_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/52_2.png'),
+        imagem: require('../../assets/images/52_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
       {
         id: '3',
-        imagem: require('../../assets/images/52_3.png'),
+        imagem: require('../../assets/images/52_3.webp'),
         descricao: 'Autoria própria - 2026'
       },
       {
         id: '4',
-        imagem: require('../../assets/images/52_4.png'),
+        imagem: require('../../assets/images/52_4.webp'),
         descricao: 'Autoria própria  - 2026'
       }
     ]
@@ -830,12 +830,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/54_1.png'),
+        imagem: require('../../assets/images/54_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/54_2.png'),
+        imagem: require('../../assets/images/54_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -858,17 +858,17 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/55_1.png'),
+        imagem: require('../../assets/images/55_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/55_2.png'),
+        imagem: require('../../assets/images/55_2.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '3',
-        imagem: require('../../assets/images/55_3.png'),
+        imagem: require('../../assets/images/55_3.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -891,12 +891,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/60_1.png'),
+        imagem: require('../../assets/images/60_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/60_2.png'),
+        imagem: require('../../assets/images/60_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -919,12 +919,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/61_1.png'),
+        imagem: require('../../assets/images/61_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/61_2.png'),
+        imagem: require('../../assets/images/61_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -947,12 +947,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/69_1.png'),
+        imagem: require('../../assets/images/69_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/69_2.png'),
+        imagem: require('../../assets/images/69_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -976,7 +976,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/70_1.png'),
+        imagem: require('../../assets/images/70_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
     ]
@@ -999,12 +999,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/71_1.png'),
+        imagem: require('../../assets/images/71_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/71_2.png'),
+        imagem: require('../../assets/images/71_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1028,12 +1028,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/73_1.png'),
+        imagem: require('../../assets/images/73_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/73_2.png'),
+        imagem: require('../../assets/images/73_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1056,12 +1056,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/75_1.png'),
+        imagem: require('../../assets/images/75_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/75_2.png'),
+        imagem: require('../../assets/images/75_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1084,7 +1084,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/77_1.png'),
+        imagem: require('../../assets/images/77_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1107,7 +1107,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/79_1.png'),
+        imagem: require('../../assets/images/79_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
     ]
@@ -1130,12 +1130,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/80_1.png'),
+        imagem: require('../../assets/images/80_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/80_2.png'),
+        imagem: require('../../assets/images/80_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1161,12 +1161,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/81_1.png'),
+        imagem: require('../../assets/images/81_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/81_2.png'),
+        imagem: require('../../assets/images/81_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1189,7 +1189,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/84_1.png'),
+        imagem: require('../../assets/images/84_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
     ]
@@ -1212,12 +1212,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/85_1.png'),
+        imagem: require('../../assets/images/85_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/85_2.png'),
+        imagem: require('../../assets/images/85_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1240,12 +1240,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/87_1.png'),
+        imagem: require('../../assets/images/87_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/87_2.png'),
+        imagem: require('../../assets/images/87_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1268,12 +1268,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/89_1.png'),
+        imagem: require('../../assets/images/89_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/89_2.png'),
+        imagem: require('../../assets/images/89_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1296,12 +1296,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/92_1.png'),
+        imagem: require('../../assets/images/92_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/92_2.png'),
+        imagem: require('../../assets/images/92_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1324,12 +1324,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/93_1.png'),
+        imagem: require('../../assets/images/93_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/93_2.png'),
+        imagem: require('../../assets/images/93_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1352,12 +1352,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/94_1.png'),
+        imagem: require('../../assets/images/94_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/94_2.png'),
+        imagem: require('../../assets/images/94_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1380,12 +1380,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/95_1.png'),
+        imagem: require('../../assets/images/95_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/95_2.png'),
+        imagem: require('../../assets/images/95_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1408,22 +1408,22 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/97_1.png'),
+        imagem: require('../../assets/images/97_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/97_2.png'),
+        imagem: require('../../assets/images/97_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
       {
         id: '3',
-        imagem: require('../../assets/images/97_3.png'),
+        imagem: require('../../assets/images/97_3.webp'),
         descricao: 'Autoria própria - Atualizado'
       },
       {
         id: '4',
-        imagem: require('../../assets/images/97_4.png'),
+        imagem: require('../../assets/images/97_4.webp'),
         descricao: 'Autoria própria - Atualizado'
       }
     ]
@@ -1446,7 +1446,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/98_1.png'),
+        imagem: require('../../assets/images/98_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
     ]
@@ -1469,12 +1469,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/99_1.png'),
+        imagem: require('../../assets/images/99_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/99_2.png'),
+        imagem: require('../../assets/images/99_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1497,7 +1497,7 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/100_1.png'),
+        imagem: require('../../assets/images/100_1.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       },
     ]
@@ -1523,12 +1523,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/101_1.png'),
+        imagem: require('../../assets/images/101_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/101_2.png'),
+        imagem: require('../../assets/images/101_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -1551,12 +1551,12 @@ export const POINTS_OF_INTEREST = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/103_1.png'),
+        imagem: require('../../assets/images/103_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/103_2.png'),
+        imagem: require('../../assets/images/103_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]

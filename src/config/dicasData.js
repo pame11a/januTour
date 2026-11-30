@@ -21,12 +21,12 @@ export const dicasData = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/48_1.png'),
+        imagem: require('../../assets/images/48_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/48_2.png'),
+        imagem: require('../../assets/images/48_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -38,22 +38,22 @@ export const dicasData = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/49_1.png'),
+        imagem: require('../../assets/images/49_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/49_2.png'),
+        imagem: require('../../assets/images/49_2.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '3',
-        imagem: require('../../assets/images/49_3.png'),
+        imagem: require('../../assets/images/49_3.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '4',
-        imagem: require('../../assets/images/49_4.png'),
+        imagem: require('../../assets/images/49_4.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -65,12 +65,12 @@ export const dicasData = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/97_1.png'),
+        imagem: require('../../assets/images/97_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/97_2.png'),
+        imagem: require('../../assets/images/97_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -82,12 +82,12 @@ export const dicasData = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/21_1.png'),
+        imagem: require('../../assets/images/21_1.webp'),
         descricao: 'Inventário IEPHA - 1985'
       },
       {
         id: '2',
-        imagem: require('../../assets/images/21_2.png'),
+        imagem: require('../../assets/images/21_2.webp'),
         descricao: 'Inventário IEPHA - Atualizado'
       }
     ]
@@ -120,7 +120,7 @@ export const dicasData = [
     imagens: [
       {
         id: '1',
-        imagem: require('../../assets/images/CA_1.png'),
+        imagem: require('../../assets/images/CA_1.webp'),
         isInfografico: true
       }
     ]
