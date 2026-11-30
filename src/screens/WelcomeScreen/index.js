@@ -1,12 +1,31 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { styles } from './styles';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import { FooterIF } from '../../components/FooterIF';
+import { preloadAllRoutes } from '../../services/routeCache';
 
 export default function WelcomeScreen({ navigation }) {
   const insets = useSafeAreaInsets();
+
+  useEffect(() => {
+    const assetsToPreload = [
+      require('../../../assets/images/extras/logoIF__horizontal.png'),
+      require('../../../assets/images/extras/guiajanu.png'),
+      require('../../../assets/images/extras/thalles.jpeg'),
+      require('../../../assets/images/extras/pamella.jpeg'),
+    ];
+
+    assetsToPreload.forEach((asset) => {
+      const resolved = Image.resolveAssetSource(asset);
+      if (resolved?.uri) {
+        Image.prefetch(resolved.uri).catch(() => {});
+      }
+    });
+
+    preloadAllRoutes();
+  }, []);
 
   return (
     <View style={[styles.container, { paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }]}>

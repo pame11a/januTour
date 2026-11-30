@@ -5,7 +5,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 
 import { ROUTES_LIST } from '../../data/routes';
-import { POINTS_OF_INTEREST, MAPBOX_TOKEN } from '../../config/constants'; 
+import { getCachedRoute, fetchAndCacheRoute } from '../../services/routeCache';
 
 import { styles } from './styles';
 
@@ -13,8 +13,17 @@ import { FooterIF } from '../../components/FooterIF';
 
 export default function MenuScreen({ navigation }) {
   const [rotaExpandida, setRotaExpandida] = useState(null);
-  const [metricasRotas, setMetricasRotas] = useState({}); 
-  const insets = useSafeAreaInsets(); 
+  const [metricasRotas, setMetricasRotas] = useState(() => {
+    const initial = {};
+    ROUTES_LIST.forEach((rota) => {
+      const cached = getCachedRoute(rota.id);
+      if (cached) {
+        initial[rota.id] = { distance: cached.distance, duration: cached.duration };
+      }
+    });
+    return initial;
+  });
+  const insets = useSafeAreaInsets();
 
   const toggleExpandir = (id) => {
     setRotaExpandida(rotaExpandida === id ? null : id);
@@ -27,40 +36,19 @@ export default function MenuScreen({ navigation }) {
   useEffect(() => {
     if (rotaExpandida && !metricasRotas[rotaExpandida]) {
       const rota = ROUTES_LIST.find(r => r.id === rotaExpandida);
-      
-      if (rota && rota.sequence) {
-        const routePoints = rota.sequence
-          .map(id => POINTS_OF_INTEREST.find(p => p.id === id))
-          .filter(Boolean);
-
-        if (routePoints.length >= 2) {
-          const coords = routePoints.map(p => `${p.longitude},${p.latitude}`).join(';');
-          const url = `https://api.mapbox.com/directions/v5/mapbox/walking/${coords}?access_token=${MAPBOX_TOKEN}`;
-          
-          fetch(url)
-            .then(response => response.json())
-            .then(data => {
-              if (data.routes && data.routes.length > 0) {
-                const metros = data.routes[0].distance;
-                const segundos = data.routes[0].duration;
-                
-                const distanciaFormatada = metros > 1000 
-                  ? (metros / 1000).toFixed(1) + ' km' 
-                  : Math.round(metros) + ' m';
-                  
-                const duracaoFormatada = Math.round(segundos / 60) + ' min';
-
-                setMetricasRotas(prev => ({
-                  ...prev,
-                  [rotaExpandida]: { distance: distanciaFormatada, duration: duracaoFormatada }
-                }));
-              }
-            })
-            .catch(err => console.log("Erro ao calcular métricas no menu:", err));
-        }
+      if (rota) {
+        fetchAndCacheRoute(rota).then((result) => {
+          if (result) {
+            setMetricasRotas(prev => ({
+              ...prev,
+              [rotaExpandida]: { distance: result.distance, duration: result.duration }
+            }));
+          }
+        });
       }
     }
-  }, [rotaExpandida]); 
+  }, [rotaExpandida]);
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
       <ExpoStatusBar style="dark" backgroundColor="transparent" translucent={true} />

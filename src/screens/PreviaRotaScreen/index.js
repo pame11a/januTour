@@ -1,9 +1,10 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, ImageBackground, Image } from 'react-native';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, ImageBackground, Image, Animated, ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import { MaterialIcons, FontAwesome5 } from '@expo/vector-icons';
 import Mapbox from '@rnmapbox/maps';
+import { getCachedRoute, fetchAndCacheRoute } from '../../services/routeCache';
 
 // Importando os pontos de interesse e o Token do Mapbox
 import { POINTS_OF_INTEREST, MAPBOX_TOKEN } from '../../config/constants';
@@ -20,7 +21,26 @@ export default function PreviaRotaScreen({ route, navigation }) {
   const [distanciaCalculada, setDistanciaCalculada] = useState('Calculando...');
   const [duracaoCalculada, setDuracaoCalculada] = useState(rotaSelecionada?.duration|| 'Calculando...');
 
+  const [showMapOverlay, setShowMapOverlay] = useState(true);
+  const overlayOpacity = useRef(new Animated.Value(1)).current;
+  const mapRevealedRef = useRef(false);
+
   const insets = useSafeAreaInsets();
+
+  const revealMap = () => {
+    if (mapRevealedRef.current) return;
+    mapRevealedRef.current = true;
+    Animated.timing(overlayOpacity, {
+      toValue: 0,
+      duration: 300,
+      useNativeDriver: true,
+    }).start(() => setShowMapOverlay(false));
+  };
+
+  useEffect(() => {
+    const fallbackTimer = setTimeout(revealMap, 2500);
+    return () => clearTimeout(fallbackTimer);
+  }, []);
 
   const routePoints = useMemo(() => {
     if (!rotaSelecionada || !rotaSelecionada.sequence) return [];
@@ -80,48 +100,30 @@ export default function PreviaRotaScreen({ route, navigation }) {
   }, [routePoints]);
 
   useEffect(() => {
-    const fetchFullRoute = async () => {
+    const loadRoute = async () => {
       if (!routePoints || routePoints.length < 2) {
         setDistanciaCalculada('-');
         setDuracaoCalculada('-');
         return;
       }
-      try {
-        const coords = routePoints.map(p => `${p.longitude},${p.latitude}`).join(';');
 
-        const url = `https://api.mapbox.com/directions/v5/mapbox/walking/${coords}?geometries=geojson&overview=full&access_token=${MAPBOX_TOKEN}`;
-        const response = await fetch(url);
+      const cached = getCachedRoute(rotaSelecionada?.id);
+      const result = cached || await fetchAndCacheRoute(rotaSelecionada);
 
-        if (!response.ok) return;
-
-        const data = await response.json();
-        if (data.routes && data.routes.length > 0) {
-          const rota = data.routes[0];
-          setFullRouteCoordinates(rota.geometry.coordinates);
-
-          // LÓGICA DE DISTÂNCIA E DURAÇÃO DA API
-          const metros = rota.distance;
-          if (metros > 1000) {
-            setDistanciaCalculada((metros / 1000).toFixed(1) + ' km');
-          } else {
-            setDistanciaCalculada(Math.round(metros) + ' m');
-          }
-
-          const segundos = rota.duration;
-          const minutos = Math.round(segundos / 60);
-          if (!rotaSelecionada?.duration) {
-            setDuracaoCalculada(minutos + ' min');
-          }
+      if (result) {
+        setFullRouteCoordinates(result.coordinates);
+        setDistanciaCalculada(result.distance);
+        if (!rotaSelecionada?.duration) {
+          setDuracaoCalculada(result.duration);
         }
-      } catch (error) {
-        console.log("Erro ao buscar rota completa na prévia:", error);
+      } else {
         setDistanciaCalculada('Erro');
         setDuracaoCalculada('Erro');
       }
     };
 
-    fetchFullRoute();
-  }, [routePoints]);
+    loadRoute();
+  }, [routePoints, rotaSelecionada]);
 
   const handleIniciarCaminhada = () => {
     if (rotaSelecionada) {
@@ -175,6 +177,7 @@ export default function PreviaRotaScreen({ route, navigation }) {
               scrollEnabled={false}
               zoomEnabled={false}
               pitchEnabled={false}
+              onDidFinishLoadingMap={revealMap}
             >
               {mapCameraConfig && (
                 <Mapbox.Camera
@@ -230,6 +233,23 @@ export default function PreviaRotaScreen({ route, navigation }) {
                 );
               })}
             </Mapbox.MapView>
+
+            {showMapOverlay && (
+              <Animated.View
+                pointerEvents="none"
+                style={[
+                  StyleSheet.absoluteFillObject,
+                  {
+                    backgroundColor: '#E8EEF5',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    opacity: overlayOpacity,
+                  },
+                ]}
+              >
+                <ActivityIndicator size="small" color="#1C2B40" />
+              </Animated.View>
+            )}
           </View>
 
           <TouchableOpacity 
