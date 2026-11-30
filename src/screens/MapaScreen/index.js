@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
-import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Mapbox from '@rnmapbox/maps';
 import * as Location from 'expo-location';
 import * as geolib from 'geolib'; 
@@ -50,7 +50,9 @@ export default function MapaScreen({ route, navigation }) {
   const DEBUG_SHOW_POLYGONS = false;
 
   // Estado para controlar a altura do card inferior e posicionar as logos
-  const [bottomCardHeight, setBottomCardHeight] = useState(0);
+  const [bottomOverlayHeight, setBottomOverlayHeight] = useState(0);
+  const [cardHeight, setCardHeight] = useState(0);
+  const insets = useSafeAreaInsets();
 
   const handleToggleAudio = () => {
     setAudioAtivo((prev) => {
@@ -369,26 +371,29 @@ export default function MapaScreen({ route, navigation }) {
   };
 
   const hasBottomCard = !isAutonomo && Boolean(currentTarget) && !showAlert;
+  const mapboxLogoBottom = hasBottomCard ? insets.bottom + 16 + cardHeight + 14 : insets.bottom + 16;
+  const mapboxAttributionBottom = hasBottomCard
+    ? (bottomOverlayHeight > 0 ? bottomOverlayHeight + 8 : insets.bottom + 64)
+    : insets.bottom + 16;
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ExpoStatusBar style="light" backgroundColor={colors.cardBackground} translucent={false} />
 
-      <SafeAreaView style={styles.container} edges={['top', 'left', 'right', 'bottom']}>
+      <Header onOpenMenu={handleOpenMenu} navigation={navigation} />
+      {!isAutonomo && <NavigationCard instruction={rotaAtiva.length > 0 ? instruction : null} />}
 
-        <Header onOpenMenu={handleOpenMenu} navigation={navigation} />
-        {!isAutonomo && <NavigationCard instruction={rotaAtiva.length > 0 ? instruction : null} />}
-
+      <View style={styles.mapContainer}>
         <Mapbox.MapView
           style={styles.map}
           styleURL={Mapbox.StyleURL.Street}
           logoPosition={{
-            bottom: hasBottomCard ? bottomCardHeight + 62 : 12,
-            left: 10,
+            bottom: mapboxLogoBottom,
+            left: 15,
           }}
           attributionPosition={{
-            bottom: hasBottomCard ? bottomCardHeight + 62 : 12,
-            right: 10,
+            bottom: mapboxAttributionBottom,
+            right: 15,
           }}
           compassPosition={{ top: 10, right: 10 }}
         >
@@ -440,113 +445,124 @@ export default function MapaScreen({ route, navigation }) {
           )}
         </Mapbox.MapView>
 
-        <Image
-          source={require('../../../assets/images/extras/logoIF__horizontal.png')}
-          style={{
-            position: 'absolute',
-            left: 10,
-            bottom: hasBottomCard ? bottomCardHeight + 100 : 42,
-            width: 105,
-            height: 36,
-            elevation: 10,
-            zIndex: 10,
+        <View
+          pointerEvents="box-none"
+          style={[styles.bottomOverlay, { paddingBottom: insets.bottom + 16 }]}
+          onLayout={(event) => {
+            const { height } = event.nativeEvent.layout;
+            if (Math.abs(height - bottomOverlayHeight) > 1) {
+              setBottomOverlayHeight(height);
+            }
           }}
-          resizeMode="contain"
-        />
+        >
+          <View pointerEvents="box-none" style={styles.bottomControlsRow}>
+            <Image
+              source={require('../../../assets/images/extras/logoIF__horizontal.png')}
+              style={styles.logoIF}
+              resizeMode="contain"
+            />
 
-        {!isAutonomo && (
-          <TouchableOpacity style={styles.recenterButton} onPress={handleRecenter} activeOpacity={0.7}>
-            <MaterialIcons name="my-location" size={24} color={colors.cardBackground} />
-          </TouchableOpacity>
-        )}
-
-        {hasBottomCard && (
-          <View
-            style={styles.destinationBadge}
-            onLayout={(event) => {
-              const { height } = event.nativeEvent.layout;
-              setBottomCardHeight(height);
-            }}
-          >
-            <View style={styles.badgeIconContainer}>
-              <MaterialIcons name="place" size={24} color={colors.cardBackground} />
-            </View>
-
-            <View style={styles.badgeTextContainer}>
-              <Text
-                style={styles.destinationTitle}
-                numberOfLines={2}
-                ellipsizeMode="tail"
+            {!isAutonomo && (
+              <TouchableOpacity
+                style={styles.recenterButton}
+                onPress={handleRecenter}
+                activeOpacity={0.7}
               >
-                {currentTarget.title}
-              </Text>
+                <MaterialIcons name="my-location" size={24} color={colors.cardBackground} />
+              </TouchableOpacity>
+            )}
+          </View>
 
-              <View style={styles.badgeFooter}>
-                <Text style={styles.destinationDistance}>
-                  Distância: <Text style={{ fontWeight: 'bold' }}>{distanceLabel}</Text>
+          {hasBottomCard && (
+            <View
+              style={styles.destinationBadge}
+              onLayout={(event) => {
+                const { height } = event.nativeEvent.layout;
+                if (Math.abs(height - cardHeight) > 1) {
+                  setCardHeight(height);
+                }
+              }}
+            >
+              <View style={styles.badgeIconContainer}>
+                <MaterialIcons name="place" size={24} color={colors.cardBackground} />
+              </View>
+
+              <View style={styles.badgeTextContainer}>
+                <Text
+                  style={styles.destinationTitle}
+                  numberOfLines={2}
+                  ellipsizeMode="tail"
+                >
+                  {currentTarget.title}
                 </Text>
 
-                {rotaAtiva.length > 0 && (
-                  <TouchableOpacity style={styles.inlineSkipButton} onPress={pularDestino} activeOpacity={0.7}>
-                    <Text style={styles.inlineSkipText}>Pular</Text>
-                    <MaterialIcons name="skip-next" size={16} color={colors.cardBackground} />
-                  </TouchableOpacity>
-                )}
+                <View style={styles.badgeFooter}>
+                  <Text style={styles.destinationDistance}>
+                    Distância: <Text style={{ fontWeight: 'bold' }}>{distanceLabel}</Text>
+                  </Text>
+
+                  {rotaAtiva.length > 0 && (
+                    <TouchableOpacity style={styles.inlineSkipButton} onPress={pularDestino} activeOpacity={0.7}>
+                      <Text style={styles.inlineSkipText}>Pular</Text>
+                      <MaterialIcons name="skip-next" size={16} color={colors.cardBackground} />
+                    </TouchableOpacity>
+                  )}
+                </View>
               </View>
             </View>
-          </View>
-        )}
+          )}
+        </View>
+      </View>
 
-        <ProximityAlert
-          isVisible={showAlert}
-          data={activePointData}
-          audioAtivo={audioAtivo}
-          onToggleAudio={handleToggleAudio}
-          onDismiss={() => {
-            setShowAlert(false);
-            setIsPointActive(false);
-            Speech.stop();
-          }}
-          onClose={() => {
-            Speech.stop();
+      <ProximityAlert
+        isVisible={showAlert}
+        data={activePointData}
+        audioAtivo={audioAtivo}
+        onToggleAudio={handleToggleAudio}
+        onDismiss={() => {
+          setShowAlert(false);
+          setIsPointActive(false);
+          Speech.stop();
+        }}
+        onClose={() => {
+          Speech.stop();
 
-            if (isAutonomo) {
-              if (indiceAtual < rotaAtiva.length - 1) {
-                const proximoId = rotaAtiva[indiceAtual + 1];
-                const proximoPonto = POINTS_OF_INTEREST.find(p => p.id === proximoId);
-                if (proximoPonto) {
-                  abrirPonto(proximoPonto);
-                  return;
-                }
-              }
-              setShowAlert(false);
-              setIsPointActive(false);
-              return;
-            }
-
-            setShowAlert(false);
-            setIsPointActive(false);
-            setUltimaInstrucaoFalada('');
-            setInstruction('');
-
+          if (isAutonomo) {
             if (indiceAtual < rotaAtiva.length - 1) {
-              setIndiceAtual((prev) => prev + 1);
-              setRouteCoordinates([]);
-            } else {
-              setShowRouteFinished(true);
+              const proximoId = rotaAtiva[indiceAtual + 1];
+              const proximoPonto = POINTS_OF_INTEREST.find(p => p.id === proximoId);
+              if (proximoPonto) {
+                abrirPonto(proximoPonto);
+                return;
+              }
             }
-          }}
-        />
-        <RouteFinishedAlert
-          isVisible={showRouteFinished}
-          totalPontos={rotaAtiva.length}
-          startTime={startTime}
-          onFinish={() => {
-            setShowRouteFinished(false);
-            navigation.goBack();
-          }}
-        />
-      </SafeAreaView>
-    </SafeAreaProvider>
+            setShowAlert(false);
+            setIsPointActive(false);
+            return;
+          }
+
+          setShowAlert(false);
+          setIsPointActive(false);
+          setUltimaInstrucaoFalada('');
+          setInstruction('');
+
+          if (indiceAtual < rotaAtiva.length - 1) {
+            setIndiceAtual((prev) => prev + 1);
+            setRouteCoordinates([]);
+          } else {
+            setShowRouteFinished(true);
+          }
+        }}
+      />
+      <RouteFinishedAlert
+        isVisible={showRouteFinished}
+        totalPontos={rotaAtiva.length}
+        startTime={startTime}
+        onFinish={() => {
+          setShowRouteFinished(false);
+          navigation.goBack();
+        }}
+      />
+    </SafeAreaView>
   );
 }

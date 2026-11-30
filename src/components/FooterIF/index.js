@@ -1,7 +1,10 @@
 import React from 'react';
 import { View, Text, Image } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export function FooterIF({ style }) {
+  const insets = useSafeAreaInsets();
+
   return (
     <View
       style={[
@@ -10,7 +13,7 @@ export function FooterIF({ style }) {
           alignItems: 'center',
           justifyContent: 'center',
           marginTop: 24,
-          marginBottom: 20,
+          marginBottom: Math.max(insets.bottom, 16) + 8,
           gap: 8,
         },
         style,

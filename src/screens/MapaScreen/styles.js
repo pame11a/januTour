@@ -1,4 +1,4 @@
-import { StyleSheet, Platform } from 'react-native';
+import { StyleSheet } from 'react-native';
 // Caminho corrigido: subindo dois andares para achar a pasta styles geral
 import { colors } from '../../styles/colors';
 
@@ -7,16 +7,33 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.cardBackground, 
   },
+  mapContainer: {
+    flex: 1,
+    position: 'relative',
+  },
   map: {
     flex: 1,
     width: '100%',
   },
-  
-  destinationBadge: {
+  bottomOverlay: {
     position: 'absolute',
-    bottom: 60, 
-    left: 15,
-    right: 15, 
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 15,
+    gap: 10,
+  },
+  bottomControlsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    minHeight: 50,
+  },
+  logoIF: {
+    width: 105,
+    height: 36,
+  },
+  destinationBadge: {
     backgroundColor: '#FFF',
     borderRadius: 12,
     padding: 15,
@@ -110,8 +127,8 @@ export const styles = StyleSheet.create({
   },
   recenterButton: {
     position: 'absolute',
-    right: 15,
-    bottom: Platform.OS === 'android' ? 175 : 175, 
+    right: 0,
+    bottom: 0,
     backgroundColor: 'white',
     width: 50,
     height: 50,
@@ -123,7 +140,6 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    zIndex: 10,
   },
   badgeFooter: {
     flexDirection: 'row',
