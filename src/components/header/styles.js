@@ -46,5 +46,19 @@ export const styles = StyleSheet.create({
   logoIfnmg: {
     width: 70, 
     height: 30,
-  }
+  },
+  startWalkButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 20,
+    gap: 6,
+  },
+  startWalkButtonText: {
+    color: '#1C2B40',
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
 });

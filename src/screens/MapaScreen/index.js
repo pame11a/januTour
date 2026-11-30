@@ -380,7 +380,18 @@ export default function MapaScreen({ route, navigation }) {
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ExpoStatusBar style="light" backgroundColor={colors.cardBackground} translucent={false} />
 
-      <Header onOpenMenu={handleOpenMenu} navigation={navigation} />
+      <Header
+        onOpenMenu={handleOpenMenu}
+        navigation={navigation}
+        onIniciarCaminhada={
+          isAutonomo
+            ? () => {
+                Speech.stop();
+                navigation.replace('Mapa', { rotaSelecionada, modo: 'tour' });
+              }
+            : undefined
+        }
+      />
       {!isAutonomo && <NavigationCard instruction={rotaAtiva.length > 0 ? instruction : null} />}
 
       <View style={styles.mapContainer}>

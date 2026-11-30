@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { Entypo, MaterialIcons } from '@expo/vector-icons';
 import { styles } from './styles';
 
-export function Header({ navigation }) {
+export function Header({ navigation, onIniciarCaminhada }) {
   return (
     <View style={styles.headerContainer}>
 
@@ -19,6 +19,17 @@ export function Header({ navigation }) {
         )}
         <Text style={styles.headerTitle}>JanuTour</Text>
       </View>
+
+      {onIniciarCaminhada && (
+        <TouchableOpacity
+          style={styles.startWalkButton}
+          onPress={onIniciarCaminhada}
+          activeOpacity={0.8}
+        >
+          <MaterialIcons name="directions-walk" size={16} color="#1C2B40" />
+          <Text style={styles.startWalkButtonText}>Iniciar caminhada</Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 }
