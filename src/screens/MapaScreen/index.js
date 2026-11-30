@@ -1,36 +1,31 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { View, Text, Platform, TouchableOpacity, Switch, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import Mapbox from '@rnmapbox/maps';
 import * as Location from 'expo-location';
-import * as geolib from 'geolib'; // Mantido apenas para a Label de Distância
+import * as geolib from 'geolib'; 
 import { MaterialIcons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
 import { RouteFinishedAlert } from '../../components/RouteFinishedAlert';
-
-// IMPORTAÇÕES DO TURF.JS (Para a lógica de Polígonos)
 import { point, polygon } from '@turf/helpers';
 import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
-
-// 1. CAMINHOS CORRIGIDOS (Subindo dois andares: ../../)
 import { Header } from '../../components/header';
 import { ProximityAlert } from '../../components/ProximityAlert';
 import { MapMarkers } from '../../components/MapMarkers';
 import { NavigationCard } from '../../components/NavigationCard';
-
-// 2. CAMINHOS CORRIGIDOS PARA ESTILOS E CONFIGS
-import { styles } from './styles'; // Estilo local
+import { styles } from './styles'; 
 import { colors } from '../../styles/colors';
 import { MAPBOX_TOKEN, FALLBACK_COORDS, INITIAL_ZOOM, POINTS_OF_INTEREST } from '../../config/constants';
 
 Mapbox.setAccessToken(MAPBOX_TOKEN);
 
-// 3. RECEBENDO AS PROPS ROUTE E NAVIGATION
+// RECEBENDO AS PROPS ROUTE E NAVIGATION
 export default function MapaScreen({ route, navigation }) {
 
-  // 4. CAPTURANDO A ROTA QUE O MENU ENVIOU
-  const { rotaSelecionada } = route.params || {};
+  // CAPTURANDO A ROTA QUE O MENU ENVIOU
+  const { rotaSelecionada, modo = 'tour' } = route.params || {};
+  const isAutonomo = modo === 'autonomo';
 
   // Estados de Localização e Rota
   const [ultimaInstrucaoFalada, setUltimaInstrucaoFalada] = useState('');
@@ -50,22 +45,71 @@ export default function MapaScreen({ route, navigation }) {
   const [showRouteFinished, setShowRouteFinished] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [activePointData, setActivePointData] = useState(null);
-  const DEBUG_SHOW_POLYGONS = false; 
+  const [audioAtivo, setAudioAtivo] = useState(true);
+  const [pontosVisitados, setPontosVisitados] = useState([]);
+  const DEBUG_SHOW_POLYGONS = false;
 
-  //Estado para controlar a altura do card inferior e posicionar as logos 
+  // Estado para controlar a altura do card inferior e posicionar as logos
   const [bottomCardHeight, setBottomCardHeight] = useState(0);
+
+  const handleToggleAudio = () => {
+    setAudioAtivo((prev) => {
+      const novoEstado = !prev;
+      if (!novoEstado) {
+        Speech.stop();
+      } else if (showAlert && activePointData?.message) {
+        Speech.stop();
+        Speech.speak(activePointData.message, {
+          language: 'pt-BR',
+          pitch: 1.0,
+          rate: 0.9,
+          voice: 'pt-br-x-ptd-network',
+        });
+      }
+      return novoEstado;
+    });
+  };
+
+  const abrirPonto = (pointData) => {
+    if (!pointData) return;
+    const idx = rotaAtiva.indexOf(pointData.id);
+    if (idx !== -1) setIndiceAtual(idx);
+
+    setIsPointActive(true);
+    setActivePointData({
+      title: pointData.title,
+      message: pointData.message,
+      imagens: pointData.imagens,
+    });
+    setShowAlert(true);
+    setUltimoPontoAvisado(pointData.id);
+    setPontosVisitados((prev) =>
+      prev.includes(pointData.id) ? prev : [...prev, pointData.id]
+    );
+
+    Speech.stop();
+    if (audioAtivo) {
+      Speech.speak(pointData.message, {
+        language: 'pt-BR',
+        pitch: 1.0,
+        rate: 0.9,
+        voice: 'pt-br-x-ptd-network',
+      });
+    }
+  };
 
   useEffect(() => {
     if (rotaSelecionada && rotaSelecionada.sequence) {
       setRotaAtiva(rotaSelecionada.sequence);
       setIndiceAtual(0);
+      setPontosVisitados([]);
       setStartTime(Date.now());
       fetchFullRoute(rotaSelecionada.sequence);
 
       const primeiroId = rotaSelecionada.sequence[0];
       const primeiroPonto = POINTS_OF_INTEREST.find(p => p.id === primeiroId);
 
-      if (primeiroPonto && cameraRef.current) {
+      if (!isAutonomo && primeiroPonto && cameraRef.current) {
         cameraRef.current.setCamera({
           centerCoordinate: [primeiroPonto.longitude, primeiroPonto.latitude],
           zoomLevel: INITIAL_ZOOM,
@@ -74,7 +118,7 @@ export default function MapaScreen({ route, navigation }) {
         });
       }
     }
-  }, [rotaSelecionada]);
+  }, [rotaSelecionada, isAutonomo]);
 
   // Busca o traçado real pelas ruas
   const fetchRoute = async (start, end) => {
@@ -109,7 +153,7 @@ export default function MapaScreen({ route, navigation }) {
     }
   };
 
-  // Busca o traçado completo 
+  // Busca o traçado completo
   const fetchFullRoute = async (sequenciaIds) => {
     if (!sequenciaIds || sequenciaIds.length < 2) return;
     try {
@@ -144,6 +188,7 @@ export default function MapaScreen({ route, navigation }) {
 
   // Monitoramento de GPS e Proximidade usando Turf.js e Polígonos
   useEffect(() => {
+    if (isAutonomo) return;
     let subscription;
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
@@ -167,23 +212,25 @@ export default function MapaScreen({ route, navigation }) {
 
                 const isInside = booleanPointInPolygon(userPt, targetPoly);
 
-                // Gatilho ativado apenas se o usuário estiver DENTRO do polígono
-                if (isInside) {
+                // Gatilho ativado apenas se o usuário estiver DENTRO do polígono e ainda não tiver visto esta tela
+                if (isInside && ultimoPontoAvisado !== pointData.id) {
+                  setIsPointActive(true);
                   setActivePointData({
                     title: pointData.title,
                     message: pointData.message,
                     imagens: pointData.imagens
                   });
                   setShowAlert(true);
-                  setUltimoPontoAvisado(pointData.id); 
+                  setUltimoPontoAvisado(pointData.id);
                   Speech.stop();
-                  Speech.speak(pointData.message, { 
-                    language: 'pt-BR', 
-                    pitch: 1.0, 
-                    rate: 0.9,
-                    voice: 'pt-br-x-ptd-network'
-                  });
-                  
+                  if (audioAtivo) {
+                    Speech.speak(pointData.message, {
+                      language: 'pt-BR',
+                      pitch: 1.0,
+                      rate: 0.9,
+                      voice: 'pt-br-x-ptd-network'
+                    });
+                  }
                 }
               } catch (error) {
                 console.warn("Erro ao calcular intersecção do polígono:", error);
@@ -194,19 +241,20 @@ export default function MapaScreen({ route, navigation }) {
       );
     })();
     return () => subscription?.remove();
-  }, [rotaAtiva, indiceAtual, showAlert, ultimoPontoAvisado]);
+  }, [rotaAtiva, indiceAtual, showAlert, ultimoPontoAvisado, isAutonomo, audioAtivo]);
 
   // Atualiza traçado das ruas conforme o usuário anda
   useEffect(() => {
+    if (isAutonomo) return;
     if (userLocation && rotaAtiva[indiceAtual]) {
       const target = POINTS_OF_INTEREST.find(p => p.id === rotaAtiva[indiceAtual]);
       if (target) {
         fetchRoute(userLocation, [target.longitude, target.latitude]);
       }
     }
-  }, [userLocation, indiceAtual, rotaAtiva]);
+  }, [userLocation, indiceAtual, rotaAtiva, isAutonomo]);
 
-  // Função para separar a ação dos metros 
+  // Função para separar a ação dos metros
   const analisarInstrucao = (texto) => {
     if (!texto) return { acao: '', distancia: 0 };
     const match = texto.match(/Em (\d+)m:(.*)/i);
@@ -218,7 +266,7 @@ export default function MapaScreen({ route, navigation }) {
 
   useEffect(() => {
     // Se a tela do ponto estiver aberta, o GPS não tem permissão para falar.
-    if (isPointActive || showRouteFinished) return;
+    if (isAutonomo || !audioAtivo || isPointActive || showRouteFinished) return;
 
     if (instruction) {
       const atual = analisarInstrucao(instruction);
@@ -226,22 +274,22 @@ export default function MapaScreen({ route, navigation }) {
 
       const acaoMudou = atual.acao !== antiga.acao;
       const diferencaDistancia = antiga.distancia - atual.distancia;
-      
+
       // Só fala se a manobra mudou ou se desceu 50 metros desde a última fala
       const passouMargem = antiga.distancia === 0 || diferencaDistancia >= 50;
 
       if (acaoMudou || (atual.distancia > 0 && passouMargem)) {
         Speech.stop();
-        Speech.speak(instruction, { 
-          language: 'pt-BR', 
-          pitch: 1.0, 
-          rate: 1.0 
+        Speech.speak(instruction, {
+          language: 'pt-BR',
+          pitch: 1.0,
+          rate: 1.0
         });
         setUltimaInstrucaoFalada(instruction);
         setUltimaDistanciaFalada(atual.distancia);
       }
     }
-  }, [instruction, isPointActive, showRouteFinished]);
+  }, [instruction, isPointActive, showRouteFinished, ultimaInstrucaoFalada, ultimaDistanciaFalada, isAutonomo, audioAtivo]);
 
   const handleRecenter = () => {
     if (userLocation && cameraRef.current) {
@@ -256,9 +304,39 @@ export default function MapaScreen({ route, navigation }) {
 
   const inactivePoints = useMemo(() => {
     if (rotaAtiva.length === 0) return [];
-    const futureIds = rotaAtiva.slice(indiceAtual + 1);
-    return futureIds.map(id => POINTS_OF_INTEREST.find(p => p.id === id)).filter(Boolean);
-  }, [rotaAtiva, indiceAtual]);
+    const ids = isAutonomo
+      ? rotaAtiva.filter((_, idx) => idx !== indiceAtual)
+      : rotaAtiva.slice(indiceAtual + 1);
+    return ids.map(id => POINTS_OF_INTEREST.find(p => p.id === id)).filter(Boolean);
+  }, [rotaAtiva, indiceAtual, isAutonomo]);
+
+  const autonomoCameraConfig = useMemo(() => {
+    if (!isAutonomo || rotaAtiva.length === 0) return null;
+    const pontos = rotaAtiva
+      .map(id => POINTS_OF_INTEREST.find(p => p.id === id))
+      .filter(Boolean);
+    if (pontos.length === 0) return null;
+
+    if (pontos.length === 1) {
+      return {
+        centerCoordinate: [pontos[0].longitude, pontos[0].latitude],
+        zoomLevel: 16,
+      };
+    }
+
+    const lats = pontos.map(p => p.latitude);
+    const lngs = pontos.map(p => p.longitude);
+    return {
+      bounds: {
+        ne: [Math.max(...lngs), Math.max(...lats)],
+        sw: [Math.min(...lngs), Math.min(...lats)],
+        paddingTop: 60,
+        paddingBottom: 60,
+        paddingLeft: 40,
+        paddingRight: 40,
+      },
+    };
+  }, [isAutonomo, rotaAtiva]);
 
   const currentTarget = useMemo(() => {
     if (rotaAtiva.length > 0 && rotaAtiva[indiceAtual]) {
@@ -290,6 +368,8 @@ export default function MapaScreen({ route, navigation }) {
     }
   };
 
+  const hasBottomCard = !isAutonomo && Boolean(currentTarget) && !showAlert;
+
   return (
     <SafeAreaProvider>
       <ExpoStatusBar style="light" backgroundColor={colors.cardBackground} translucent={false} />
@@ -297,24 +377,45 @@ export default function MapaScreen({ route, navigation }) {
       <SafeAreaView style={styles.container} edges={['top', 'left', 'right', 'bottom']}>
 
         <Header onOpenMenu={handleOpenMenu} navigation={navigation} />
-        <NavigationCard instruction={rotaAtiva.length > 0 ? instruction : null} />
+        {!isAutonomo && <NavigationCard instruction={rotaAtiva.length > 0 ? instruction : null} />}
 
         <Mapbox.MapView
           style={styles.map}
           styleURL={Mapbox.StyleURL.Street}
           logoPosition={{
-            bottom: currentTarget && !showAlert ? bottomCardHeight + 62 : 12,
+            bottom: hasBottomCard ? bottomCardHeight + 62 : 12,
             left: 10,
           }}
           attributionPosition={{
-            bottom: currentTarget && !showAlert ? bottomCardHeight + 62 : 12,
+            bottom: hasBottomCard ? bottomCardHeight + 62 : 12,
             right: 10,
           }}
           compassPosition={{ top: 10, right: 10 }}
         >
-          <Mapbox.Camera ref={cameraRef} centerCoordinate={userLocation || FALLBACK_COORDS} zoomLevel={INITIAL_ZOOM} animationMode="flyto" />
-          <Mapbox.UserLocation visible={true} showsUserHeadingIndicator={true} />
-          <MapMarkers activePoint={currentTarget} inactivePoints={inactivePoints} />
+          {isAutonomo && autonomoCameraConfig ? (
+            <Mapbox.Camera
+              {...autonomoCameraConfig}
+              animationMode="moveTo"
+              animationDuration={0}
+            />
+          ) : (
+            <Mapbox.Camera
+              ref={cameraRef}
+              centerCoordinate={userLocation || FALLBACK_COORDS}
+              zoomLevel={INITIAL_ZOOM}
+              animationMode="flyto"
+            />
+          )}
+
+          <Mapbox.UserLocation visible={!isAutonomo} showsUserHeadingIndicator={!isAutonomo} />
+
+          <MapMarkers
+            activePoint={currentTarget}
+            inactivePoints={inactivePoints}
+            modoAutonomo={isAutonomo}
+            visitedPointIds={isAutonomo ? pontosVisitados : []}
+            onSelectPoint={isAutonomo ? abrirPonto : undefined}
+          />
 
           {DEBUG_SHOW_POLYGONS && currentTarget && currentTarget.polygon && (
             <Mapbox.ShapeSource
@@ -344,7 +445,7 @@ export default function MapaScreen({ route, navigation }) {
           style={{
             position: 'absolute',
             left: 10,
-            bottom: currentTarget && !showAlert ? bottomCardHeight + 100 : 42,
+            bottom: hasBottomCard ? bottomCardHeight + 100 : 42,
             width: 105,
             height: 36,
             elevation: 10,
@@ -353,11 +454,13 @@ export default function MapaScreen({ route, navigation }) {
           resizeMode="contain"
         />
 
-        <TouchableOpacity style={styles.recenterButton} onPress={handleRecenter} activeOpacity={0.7}>
-          <MaterialIcons name="my-location" size={24} color={colors.cardBackground} />
-        </TouchableOpacity>
+        {!isAutonomo && (
+          <TouchableOpacity style={styles.recenterButton} onPress={handleRecenter} activeOpacity={0.7}>
+            <MaterialIcons name="my-location" size={24} color={colors.cardBackground} />
+          </TouchableOpacity>
+        )}
 
-        {currentTarget && !showAlert && (
+        {hasBottomCard && (
           <View
             style={styles.destinationBadge}
             onLayout={(event) => {
@@ -394,37 +497,54 @@ export default function MapaScreen({ route, navigation }) {
           </View>
         )}
 
-        <ProximityAlert 
-          isVisible={showAlert} 
-          data={activePointData} 
-          onDismiss={() => { 
-            setShowAlert(false); 
-            setIsPointActive(false); 
-            Speech.stop(); 
+        <ProximityAlert
+          isVisible={showAlert}
+          data={activePointData}
+          audioAtivo={audioAtivo}
+          onToggleAudio={handleToggleAudio}
+          onDismiss={() => {
+            setShowAlert(false);
+            setIsPointActive(false);
+            Speech.stop();
           }}
-          onClose={() => { 
-            setShowAlert(false); 
-            setIsPointActive(false); 
-            Speech.stop(); 
-            setUltimaInstrucaoFalada(''); 
+          onClose={() => {
+            Speech.stop();
+
+            if (isAutonomo) {
+              if (indiceAtual < rotaAtiva.length - 1) {
+                const proximoId = rotaAtiva[indiceAtual + 1];
+                const proximoPonto = POINTS_OF_INTEREST.find(p => p.id === proximoId);
+                if (proximoPonto) {
+                  abrirPonto(proximoPonto);
+                  return;
+                }
+              }
+              setShowAlert(false);
+              setIsPointActive(false);
+              return;
+            }
+
+            setShowAlert(false);
+            setIsPointActive(false);
+            setUltimaInstrucaoFalada('');
             setInstruction('');
-            
+
             if (indiceAtual < rotaAtiva.length - 1) {
               setIndiceAtual((prev) => prev + 1);
               setRouteCoordinates([]);
             } else {
               setShowRouteFinished(true);
             }
-          }} 
+          }}
         />
-        <RouteFinishedAlert 
-          isVisible={showRouteFinished} 
+        <RouteFinishedAlert
+          isVisible={showRouteFinished}
           totalPontos={rotaAtiva.length}
           startTime={startTime}
           onFinish={() => {
             setShowRouteFinished(false);
-            navigation.goBack(); 
-          }} 
+            navigation.goBack();
+          }}
         />
       </SafeAreaView>
     </SafeAreaProvider>
