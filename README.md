@@ -13,7 +13,7 @@ O **JanuTour** é um aplicativo mobile desenvolvido para auxiliar turistas e mor
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/TkMaia7/janutour.git](https://github.com/TkMaia7/janutour.git)
+    git clone [https://github.com/pame11a/janutour.git](https://github.com/pame11a/janutour.git)
     cd janutour
     ```
 
